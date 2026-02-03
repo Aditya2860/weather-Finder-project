@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= typeof locationName !== 'undefined' && locationName ? locationName + ' – Weather' : 'Weather Finder' %></title>
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body class="weather-<%= typeof weatherTheme !== 'undefined' && weatherTheme ? weatherTheme : 'default' %>">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="card">
+      <h1>Weather finder</h1>
+      <p class="subtitle">Search by city or location name.</p>
+
+      <form action="/" method="POST">
+        <input
+          type="text"
+          name="location"
+          placeholder="e.g. London, New York"
+          value="<%= typeof locationName !== 'undefined' && locationName ? locationName.replace(/^([^,]+).*$/, '$1').trim() : '' %>"
+          required
+        />
+        <button type="submit">Get weather</button>
+      </form>
+
+      <div class="result">
+        <% if (locals.content) { %>
+          <% if (typeof condition !== 'undefined' && condition && typeof temperature !== 'undefined') { %>
+            <div class="weather-summary">
+              <span class="location"><%= typeof locationName !== 'undefined' ? locationName : '' %></span>
+              <span class="temp"><%= temperature %>°C</span>
+              <span class="condition"><%= condition %></span>
+            </div>
+          <% } else { %>
+            <h2>Weather data</h2>
+            <p class="result-text"><%= content %></p>
+          <% } %>
+        <% } else { %>
+          <p class="placeholder">
+            Submit a location to see the weather details here.
+          </p>
+        <% } %>
+      </div>
+    </div>
+  </body>
+</html>
