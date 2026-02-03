@@ -1,4 +1,4 @@
-# Weather Prediction Project
+# Weather Finder Project
 
 A simple web app that shows current weather for any city or location. Enter a place name to get the temperature and condition, with a background that changes based on the weather (clear, rain, snow, thunderstorm, fog, etc.).
 
